@@ -10,174 +10,209 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&amp;family=Manrope:wght@700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&amp;family=Source+Serif+4:wght@500;600&amp;display=swap" rel="stylesheet">
     <style>
         :root {
             --blueberry: #514fa3;
             --blueberry-dark: #373572;
+            --divider: #e7e8f0;
+            --serif: 'Source Serif 4', Cambria, serif;
         }
         body {
             font-family: 'Inter', sans-serif;
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.5;
-            color: #1f2328;
+            color: #181c2c;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
         }
-        .container { max-width: 900px; padding-inline: 48px; }
-        h1 { font-size: 27.5px; font-weight: 700; margin-bottom: 14px; }
-        h2 {
-            font: 700 16.5px/1.35 'Manrope', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 14px;
-        }
-        hr { margin: 22px 0; }
+        .container { max-width: 1000px; padding: 12px 48px 30px; }
+        h1 { font: 500 33px/1.15 var(--serif); letter-spacing: -0.045em; margin-bottom: 14px; }
+        h2 { font: 500 20px/1.3 var(--serif); letter-spacing: -0.028em; margin-bottom: 14px; }
+        hr { margin: 26px 0; border-color: var(--divider); }
         a { color: var(--blueberry); }
-        a:hover, a:focus-visible { color: var(--blueberry-dark); }
+        a:hover, a:focus-visible { color: var(--blueberry-dark); text-underline-offset: 3px; }
         a:focus-visible, .pub-toggle button:focus-visible {
             outline: 2px solid var(--blueberry);
             outline-offset: 2px;
         }
-        ul { padding-left: 1.4em; }
-        :is(#education, #projects, #honors, #services) ul { list-style: none; padding-left: 0; }
-        .row li + li { margin-top: 0.35em; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        .row li + li { margin-top: 12px; }
         .meta { color: #5c6470; }
         #education .meta { display: block; text-wrap: balance; }
-        .intro { display: grid; grid-template-columns: 1fr 200px; align-items: center; gap: 20px; }
-        .intro p, #news li { line-height: 1.6; }
-        .intro p a, #news a { font-weight: 600; letter-spacing: -0.01em; }
-        .profile-img { width: 180px; height: auto; justify-self: end; border-radius: 14px; }
 
-        /* News */
-        #news ul { margin: 0; max-height: 120px; overflow-y: auto; }
-        #news .news-date {
-            font-weight: 700;
-            margin-right: 10px;
+        /* Profile and news */
+        .intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 165px;
+            align-items: center;
+            gap: 48px;
+        }
+        .intro p { line-height: 1.6; margin-bottom: 10px; }
+        .intro p:last-of-type { margin-bottom: 0; }
+        .intro p a, #news a { font-weight: 600; letter-spacing: -0.01em; }
+        .profile-img { width: 100%; height: auto; border-radius: 10px; }
+        #news li { position: relative; padding-left: 92px; line-height: 1.55; }
+        #news li + li { margin-top: 0.35em; }
+        .news-date {
+            position: absolute;
+            left: 0;
+            color: var(--blueberry);
+            font-size: 12px;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.74;
         }
 
+        /* Contact and publication links */
+        .contact-links, .contact-links span { display: flex; flex-wrap: wrap; gap: 16px; }
+        .contact-links { margin-top: 17px; font-size: 13px; }
+        .contact-links a, .pub-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            line-height: 16px;
+            font-weight: 500;
+        }
+        .contact-links svg { width: 13px; height: 13px; }
+        .pub-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 4px;
+            font-size: 12px;
+        }
+        .pub-links svg { width: 11px; height: 11px; }
+
         /* Experience */
-        .exp-item { display: flex; align-items: center; gap: 24px; margin: 22px 0; }
+        .exp-item { display: flex; align-items: center; gap: 24px; }
         .exp-item .logo { flex: 0 0 150px; width: 150px; height: 44px; display: flex; align-items: center; justify-content: center; }
         .exp-item .logo img { max-width: 150px; max-height: 28px; object-fit: contain; }
         .exp-item .role { font-weight: 700; }
         .exp-item .meta { font-size: 0.9em; margin-top: 2px; }
 
-        /* Publications */
+        /* Publication filters */
         .pub-toolbar {
-            display: flex;
+            display: grid;
+            grid-template-columns: auto 1fr minmax(232px, 32%);
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
+            gap: 22px;
+            margin-bottom: 18px;
         }
-        .pub-toggle { display: flex; gap: 10px; }
+        .pub-toggle { display: flex; gap: 12px; }
         .pub-toggle button {
-            min-width: 60px;
-            padding: 6px 15px;
-            border: 1px solid #dcdce8;
-            border-radius: 999px;
-            background: #fff;
-            color: #5c6470;
-            font-size: 12.5px;
+            padding: 3px 0;
+            border: none;
+            background: none;
+            color: #73737d;
+            font-size: 14px;
             font-weight: 600;
             line-height: 1.4;
-            transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+            transition: color 0.15s;
         }
-        .pub-toggle button:hover {
-            background: #f3f2fb;
-            color: var(--blueberry);
-            border-color: #b7b5da;
-        }
+        .pub-toggle button:hover { color: var(--blueberry); }
         .pub-toggle button[aria-pressed="true"] {
-            background: var(--blueberry);
-            border-color: var(--blueberry);
-            color: #fff;
+            color: var(--blueberry);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            text-decoration-thickness: 2px;
         }
         .note { font-size: 12px; color: #6b7280; }
-        .pub-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #dcdfea;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            line-height: 18px;
+            color: #716f85;
+        }
+        .search-box:focus-within { outline: 2px solid #7773ad; outline-offset: 1px; }
+        .search-box svg { width: 15px; height: 15px; flex: none; }
+        .search-box input { flex: 1; min-width: 0; border: 0; padding: 0; color: #282944; outline: none; }
+        .search-box input::placeholder { color: #72758a; }
+        .search-box output { font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        #no-match { margin: 20px 0; color: #5c6470; }
+
+        /* Publications by review status and year */
+        #papers { --paper-gap: 20px; }
+        .pub-group {
+            display: grid;
+            grid-template-columns: 116px minmax(0, 1fr);
+            gap: 20px;
+        }
+        .pub-group:not([hidden]) ~ .pub-group {
+            border-top: 1px solid var(--divider);
+            padding-top: 23px;
+            margin-top: 25px;
+        }
+        .group-name { margin: 0; font: 500 15px/1.35 var(--serif); color: var(--blueberry); letter-spacing: -0.03em; }
+        .pub-list { display: grid; gap: var(--paper-gap); }
         .pub-title {
-            margin: 0 0 3px;
-            font-size: 14.5px;
-            font-weight: 700;
-            line-height: 1.4;
-            letter-spacing: -0.01em;
+            margin: 0 0 4px;
+            font: 600 1em/1.32 var(--serif);
+            letter-spacing: -0.017em;
+            text-wrap: pretty;
         }
         .pub-title a { color: inherit; }
         .pub-title a:is(:hover, :focus-visible) { color: var(--blueberry-dark); }
-        .pub-authors { color: #5c6470; line-height: 1.55; margin: 0 0 3px; }
+        .pub-authors { color: #565360; line-height: 1.55; margin: 0 0 1px; text-wrap: pretty; }
         .pub-authors strong {
             color: #000;
             font-weight: 700;
             white-space: nowrap;
             text-decoration: underline;
+            text-decoration-thickness: 1px;
             text-underline-offset: 2px;
         }
-        .pub-venue {
-            margin: 0;
-            line-height: 1.7;
-            color: var(--blueberry);
-            font-weight: 400;
-            font-style: normal;
-            text-wrap: pretty;
-        }
-        .review { font-style: italic; color: #6b7280; }
+        .pub-venue { margin: 0; line-height: 1.7; font-style: italic; color: var(--blueberry); text-wrap: pretty; }
 
-        /* Contact and publication links */
-        .contact-links, .contact-links span, .pub-links { display: flex; flex-wrap: wrap; gap: 6px; }
-        .contact-links, .contact-links span { justify-content: center; }
-        .pub-links { margin-top: 6px; }
-        :is(.contact-links, .pub-links) a {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            white-space: nowrap;
-            padding: 2px 8px;
-            font-size: 12px;
-            line-height: 16px;
-            color: #6b7280;
-            border: 1px solid #e5e7eb;
-            border-radius: 4px;
-            transition: color 0.15s, border-color 0.15s;
-        }
-        :is(.contact-links, .pub-links) a:is(:hover, :focus-visible) {
-            border-color: var(--blueberry);
-            color: var(--blueberry-dark);
-            text-decoration: none;
-        }
-        :is(.contact-links, .pub-links) svg { width: 11px; height: 11px; }
-
-        /* Selected papers */
+        /* Selected papers use the left column for figures. */
         .pub-thumb { display: none; }
-        .view-selected .pub-item:not(.selected) { display: none; }
-        .view-selected .pub-list { gap: 20px; }
-        .view-selected .selected {
+        .view-selected .pub-group { display: block; }
+        .view-selected .pub-group:not([hidden]) ~ .pub-group { border: 0; padding: 0; margin-top: var(--paper-gap); }
+        .view-selected .group-name { display: none; }
+        .view-selected .pub-item {
+            --figure-size: 200px;
             display: grid;
-            grid-template-columns: 160px 1fr;
+            grid-template-columns: var(--figure-size) minmax(0, 1fr);
             gap: 20px;
             align-items: center;
         }
-        .view-selected .pub-thumb { display: block; width: 100%; height: auto; max-height: 160px; object-fit: contain; }
-        .view-selected .pub-title { color: #000; font-size: 14px; letter-spacing: normal; }
-        .view-selected .pub-title a { color: inherit; }
+        .view-selected .pub-thumb { display: block; width: 100%; height: auto; max-height: var(--figure-size); object-fit: contain; }
+        .view-selected .pub-title { color: #000; }
+
+        @media (max-width: 920px) {
+            .intro { gap: 24px; }
+            .pub-group { grid-template-columns: 114px minmax(0, 1fr); gap: 12px; }
+        }
         @media (max-width: 760px) {
-            .intro { grid-template-columns: 1fr; }
-            .profile-img { grid-row: 1; width: 135px; justify-self: center; }
-            h1 { text-align: center; }
+            .container { padding: 0 22px 22px; }
+            .intro { grid-template-columns: 1fr; gap: 14px; }
+            .profile-img { grid-row: 1; width: 130px; justify-self: center; }
+            h1 { font-size: 28px; text-align: center; margin-top: 4px; }
+            .contact-links { justify-content: center; }
         }
         @media (max-width: 640px) {
-            .container { padding-inline: 20px; }
-            #news ul { max-height: 14em; }
-            .view-selected .pub-list { gap: 16px; }
-            .view-selected .selected { grid-template-columns: 1fr; gap: 0.6em; }
-            .view-selected .pub-thumb { max-height: 220px; }
+            .container { padding-inline: 17px; }
+            #news li { padding-left: 78px; }
+            .contact-links, .contact-links span { justify-content: center; }
+            .pub-toolbar { grid-template-columns: auto 1fr; gap: 10px; margin-bottom: 14px; }
+            .note { font-size: 11px; text-align: right; }
+            .search-box { grid-column: 1 / -1; font-size: 14px; }
+            #papers { --paper-gap: 16px; }
+            .pub-group { display: block; }
+            .group-name { margin-bottom: 11px; }
+            .view-selected .pub-item { --figure-size: 260px; grid-template-columns: minmax(0, 1fr); gap: 0.6em; }
             .exp-item { flex-direction: column; align-items: flex-start; gap: 12px; }
             .exp-item .logo { flex-basis: auto; height: auto; }
         }
-        @media (max-width: 400px) {
-            .container { padding-inline: 16px; }
+        @media (max-width: 374px) {
+            #news li { padding-left: 0; }
+            .news-date { position: static; display: block; }
         }
     </style>
 </head>
@@ -280,126 +315,150 @@
                         <button id="btn-all" type="button" aria-controls="pub-list" aria-pressed="true">All</button>
                     </div>
                     <span class="note">* denotes equal contribution</span>
+                    <div class="search-box" hidden>
+                        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                            <circle cx="8.4" cy="8.4" r="5.9"/>
+                            <path d="m13 13 5 5"/>
+                        </svg>
+                        <input id="pub-search" type="search" placeholder="Title, author, venue…" aria-label="Search publications by title, author or venue" aria-controls="pub-list">
+                        <output id="pub-count" for="pub-search" aria-live="polite"></output>
+                    </div>
                 </div>
-                <ul class="pub-list" id="pub-list">
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title">Mitigating Visual Context Hallucination in LVLMs</h3>
-                            <p class="pub-authors">Byeonggeuk Lim, Junehyoung Kwon, JungMin Yun, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
-                            <p class="pub-venue review">Under Review</p>
-                        </div>
-                    </li>
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title">Evaluating Anachronistic Hallucination in Large Vision-Language Models</h3>
-                            <p class="pub-authors">Keunhyeung Park, Byeonggeuk Lim, Kahyeon Kim, Sunhee Jo, <strong>Hayeong Ryu</strong>, Hoejoon Kwon, Jinhee Jang, YoungBin Kim</p>
-                            <p class="pub-venue review">Under Review</p>
-                        </div>
-                    </li>
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title">Dynamic Evidence-Guided Decoding for Action Hallucination Mitigation in VideoLLMs</h3>
-                            <p class="pub-authors">Sunhee Jo, Junehyoung Kwon, Byeonggeuk Lim, Kyeonghyun Kim, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
-                            <p class="pub-venue review">Under Review</p>
-                        </div>
-                    </li>
-                    <li class="pub-item selected">
-                        <img class="pub-thumb" src="assets/img/pubs/dtects.png" alt="" width="1200" height="560" loading="lazy">
-                        <div class="pub-body">
-                            <h3 class="pub-title">Dynamic Trajectory for Token-Level Early Warning of Hallucination Detection</h3>
-                            <p class="pub-authors"><strong>Hayeong Ryu</strong>, JungMin Yun, Sunhee Jo, Kyeonghyun Kim, YoungBin Kim</p>
-                            <p class="pub-venue review">Under Review</p>
-                        </div>
-                    </li>
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title">Data-driven Framework for Stable Nozzle Arrangement under Limited Industrial Flow Data</h3>
-                            <p class="pub-authors">Seunguk Yu, Jinhee Jang, <strong>Hayeong Ryu</strong>, Hongyoung Kim, Heesue Jeong, YoungBin Kim</p>
-                            <p class="pub-venue review">Under Review</p>
-                        </div>
-                    </li>
-                    <li class="pub-item selected">
-                        <img class="pub-thumb" src="assets/img/pubs/apakd.png?v=2" alt="ApaKD uses teacher and student responses to choose acquisition, preservation, or abstention." width="1200" height="560" loading="lazy">
-                        <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2612.00676" target="_blank" rel="noopener noreferrer">Acquire, Preserve, or Abstain: Student-Aware Factual Knowledge Distillation</a></h3>
-                            <p class="pub-authors"><strong>Hayeong Ryu</strong>, Sunhee Jo, YoungBin Kim</p>
-                            <p class="pub-venue">EACL 2027 Findings</p>
-                            <div class="pub-links">
-                                <a href="https://arxiv.org/pdf/2612.00676" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-main.419/" target="_blank" rel="noopener noreferrer">Beyond Safe Answers: Segment-Aware Listwise Alignment for Reasoning Safety in Large Reasoning Models</a></h3>
-                            <p class="pub-authors">JungMin Yun, Junehyoung Kwon, <strong>Hayeong Ryu</strong>, Byeonggeuk Lim, Hoejoon Kwon, YoungBin Kim</p>
-                            <p class="pub-venue">EMNLP 2026</p>
-                            <div class="pub-links">
-                                <a href="https://aclanthology.org/2026.emnlp-main.419/" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="pub-item selected">
-                        <img class="pub-thumb" src="assets/img/pubs/sure.png" alt="" width="1200" height="560" loading="lazy">
-                        <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.311/" target="_blank" rel="noopener noreferrer">Don&rsquo;t Count the Edits, Judge by the Outcome Alone: Reward-Based Evaluation for Grammatical Error Correction</a></h3>
-                            <p class="pub-authors"><strong>Hayeong Ryu</strong>, Sunhee Jo, Seunguk Yu, YoungBin Kim</p>
-                            <p class="pub-venue">EMNLP 2026 Findings</p>
-                            <div class="pub-links">
-                                <a href="https://aclanthology.org/2026.findings-emnlp.311/" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
-                                </a>
-                                <a href="https://github.com/hayeonggg/SURE" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-code"></use></svg>Code
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="pub-item selected">
-                        <img class="pub-thumb" src="assets/img/pubs/descape.png" alt="" width="1200" height="560" loading="lazy">
-                        <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.323/" target="_blank" rel="noopener noreferrer">Look Before You Leap: Factual Decoding with Internal Attribution Signals</a></h3>
-                            <p class="pub-authors"><strong>Hayeong Ryu</strong>, JungMin Yun, Byeonggeuk Lim, Sunhee Jo, YoungBin Kim</p>
-                            <p class="pub-venue">EMNLP 2026 Findings</p>
-                            <div class="pub-links">
-                                <a href="https://aclanthology.org/2026.findings-emnlp.323/" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
-                                </a>
-                                <a href="https://github.com/hayeonggg/DESCAPE" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-code"></use></svg>Code
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://openreview.net/pdf?id=6UnVrW6fYq" target="_blank" rel="noopener noreferrer">NegSep: Analyzing and Mitigating Background Shortcuts in Negative-Label Zero-Shot OOD Detection</a></h3>
-                            <p class="pub-authors">Kahyeon Kim, Eunju Lee, Keunhyeung Park, Junehyoung Kwon, Yoonji Lee, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
-                            <p class="pub-venue">NeurIPS 2026 Grounded and Faithful Vision-Language Models for Real-World Deployment Workshop</p>
-                            <div class="pub-links">
-                                <a href="https://openreview.net/pdf?id=6UnVrW6fYq" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="pub-item">
-                        <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://link.springer.com/book/10.1007/978-981-92-2014-4" target="_blank" rel="noopener noreferrer">Fidelity Assessment of Large Language Models across Cross-domain Benchmarks</a></h3>
-                            <p class="pub-authors">Seunguk Yu, <strong>Hayeong Ryu</strong>, SeungHoo Lee, YoungBin Kim</p>
-                            <p class="pub-venue">PAKDD 2026 Research and Applications of Foundation Models for Data Mining and Affective Computing Workshop</p>
-                            <div class="pub-links">
-                                <a href="https://link.springer.com/book/10.1007/978-981-92-2014-4" target="_blank" rel="noopener noreferrer">
-                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                <div id="pub-list">
+                    <section class="pub-group" aria-labelledby="preprints-heading">
+                        <h3 class="group-name" id="preprints-heading">Preprints</h3>
+                        <ul class="pub-list">
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title">Mitigating Visual Context Hallucination in LVLMs</h4>
+                                    <p class="pub-authors">Byeonggeuk Lim, Junehyoung Kwon, JungMin Yun, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
+                                    <p class="pub-venue">In Submission</p>
+                                </div>
+                            </li>
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title">Evaluating Anachronistic Hallucination in Large Vision-Language Models</h4>
+                                    <p class="pub-authors">Keunhyeung Park, Byeonggeuk Lim, Kahyeon Kim, Sunhee Jo, <strong>Hayeong Ryu</strong>, Hoejoon Kwon, Jinhee Jang, YoungBin Kim</p>
+                                    <p class="pub-venue">In Submission</p>
+                                </div>
+                            </li>
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title">Dynamic Evidence-Guided Decoding for Action Hallucination Mitigation in VideoLLMs</h4>
+                                    <p class="pub-authors">Sunhee Jo, Junehyoung Kwon, Byeonggeuk Lim, Kyeonghyun Kim, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
+                                    <p class="pub-venue">In Submission</p>
+                                </div>
+                            </li>
+                            <li class="pub-item selected">
+                                <img class="pub-thumb" src="assets/img/pubs/dtects.png" alt="" width="1200" height="560" loading="lazy">
+                                <div class="pub-body">
+                                    <h4 class="pub-title">Dynamic Trajectory for Token-Level Early Warning of Hallucination Detection</h4>
+                                    <p class="pub-authors"><strong>Hayeong Ryu</strong>, JungMin Yun, Sunhee Jo, Kyeonghyun Kim, YoungBin Kim</p>
+                                    <p class="pub-venue">In Submission</p>
+                                </div>
+                            </li>
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title">Data-driven Framework for Stable Nozzle Arrangement under Limited Industrial Flow Data</h4>
+                                    <p class="pub-authors">Seunguk Yu, Jinhee Jang, <strong>Hayeong Ryu</strong>, Hongyoung Kim, Heesue Jeong, YoungBin Kim</p>
+                                    <p class="pub-venue">In Submission</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="pub-group" aria-labelledby="year-2027-heading">
+                        <h3 class="group-name" id="year-2027-heading">2027</h3>
+                        <ul class="pub-list">
+                            <li class="pub-item selected">
+                                <img class="pub-thumb" src="assets/img/pubs/apakd.png?v=2" alt="ApaKD uses teacher and student responses to choose acquisition, preservation, or abstention." width="1200" height="560" loading="lazy">
+                                <div class="pub-body">
+                                    <h4 class="pub-title"><a href="https://arxiv.org/pdf/2612.00676" target="_blank" rel="noopener noreferrer">Acquire, Preserve, or Abstain: Student-Aware Factual Knowledge Distillation</a></h4>
+                                    <p class="pub-authors"><strong>Hayeong Ryu</strong>, Sunhee Jo, YoungBin Kim</p>
+                                    <p class="pub-venue">EACL 2027 Findings</p>
+                                    <div class="pub-links">
+                                        <a href="https://arxiv.org/pdf/2612.00676" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="pub-group" aria-labelledby="year-2026-heading">
+                        <h3 class="group-name" id="year-2026-heading">2026</h3>
+                        <ul class="pub-list">
+                            <li class="pub-item selected">
+                                <img class="pub-thumb" src="assets/img/pubs/sure.png" alt="" width="1200" height="560" loading="lazy">
+                                <div class="pub-body">
+                                    <h4 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.311/" target="_blank" rel="noopener noreferrer">Don&rsquo;t Count the Edits, Judge by the Outcome Alone: Reward-Based Evaluation for Grammatical Error Correction</a></h4>
+                                    <p class="pub-authors"><strong>Hayeong Ryu</strong>, Sunhee Jo, Seunguk Yu, YoungBin Kim</p>
+                                    <p class="pub-venue">EMNLP 2026 Findings</p>
+                                    <div class="pub-links">
+                                        <a href="https://aclanthology.org/2026.findings-emnlp.311/" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                        </a>
+                                        <a href="https://github.com/hayeonggg/SURE" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-code"></use></svg>Code
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="pub-item selected">
+                                <img class="pub-thumb" src="assets/img/pubs/descape.png" alt="" width="1200" height="560" loading="lazy">
+                                <div class="pub-body">
+                                    <h4 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.323/" target="_blank" rel="noopener noreferrer">Look Before You Leap: Factual Decoding with Internal Attribution Signals</a></h4>
+                                    <p class="pub-authors"><strong>Hayeong Ryu</strong>, JungMin Yun, Byeonggeuk Lim, Sunhee Jo, YoungBin Kim</p>
+                                    <p class="pub-venue">EMNLP 2026 Findings</p>
+                                    <div class="pub-links">
+                                        <a href="https://aclanthology.org/2026.findings-emnlp.323/" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                        </a>
+                                        <a href="https://github.com/hayeonggg/DESCAPE" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-code"></use></svg>Code
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-main.419/" target="_blank" rel="noopener noreferrer">Beyond Safe Answers: Segment-Aware Listwise Alignment for Reasoning Safety in Large Reasoning Models</a></h4>
+                                    <p class="pub-authors">JungMin Yun, Junehyoung Kwon, <strong>Hayeong Ryu</strong>, Byeonggeuk Lim, Hoejoon Kwon, YoungBin Kim</p>
+                                    <p class="pub-venue">EMNLP 2026</p>
+                                    <div class="pub-links">
+                                        <a href="https://aclanthology.org/2026.emnlp-main.419/" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title"><a href="https://neurips.cc/virtual/2026/loc/sydney/165036" target="_blank" rel="noopener noreferrer">NegSep: Analyzing and Mitigating Background Shortcuts in Negative-Label Zero-Shot OOD Detection</a></h4>
+                                    <p class="pub-authors">Kahyeon Kim, Eunju Lee, Keunhyeung Park, Junehyoung Kwon, Yoonji Lee, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
+                                    <p class="pub-venue">NeurIPS 2026 Workshop, VLM4RWD</p>
+                                    <div class="pub-links">
+                                        <a href="https://neurips.cc/virtual/2026/loc/sydney/165036" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="pub-item">
+                                <div class="pub-body">
+                                    <h4 class="pub-title"><a href="https://link.springer.com/book/10.1007/978-981-92-2014-4" target="_blank" rel="noopener noreferrer">Fidelity Assessment of Large Language Models across Cross-domain Benchmarks</a></h4>
+                                    <p class="pub-authors">Seunguk Yu, <strong>Hayeong Ryu</strong>, SeungHoo Lee, YoungBin Kim</p>
+                                    <p class="pub-venue">PAKDD 2026 Workshop, RAFDA</p>
+                                    <div class="pub-links">
+                                        <a href="https://link.springer.com/book/10.1007/978-981-92-2014-4" target="_blank" rel="noopener noreferrer">
+                                            <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+                <p id="no-match" role="status" hidden>No papers match your search.</p>
             </section>
         </div>
 
@@ -441,7 +500,7 @@
                 <div class="exp-item">
                     <div class="logo"><img src="assets/img/lg_ai_research.png" alt="LG AI Research"></div>
                     <div>
-                        <div class="role">Research Scientist Intern</div>
+                        <div class="role">Research Scientist Intern @ EXAONE Lab, LG AI Research</div>
                         <div class="meta">Nov. 2026 &ndash; Present &nbsp;&middot;&nbsp; Seoul, Korea</div>
                     </div>
                 </div>
@@ -518,15 +577,50 @@
 
     <script>
       (function () {
+        const papers = document.getElementById('papers');
         const btnSelected = document.getElementById('btn-selected');
         const btnAll = document.getElementById('btn-all');
-        const papers = document.getElementById('papers');
+        const search = document.getElementById('pub-search');
+        const count = document.getElementById('pub-count');
+        const noMatch = document.getElementById('no-match');
+        const groups = papers.querySelectorAll('.pub-group');
+        const items = Array.from(papers.querySelectorAll('.pub-item'), item => ({
+          item,
+          selected: item.classList.contains('selected'),
+          text: normalize([
+            item.closest('.pub-group').querySelector('.group-name'),
+            ...item.querySelectorAll('.pub-title, .pub-authors, .pub-venue')
+          ].map(field => field.textContent).join(' '))
+        }));
+
+        function normalize(text) {
+          return text.toLowerCase().replace(/[‘’]/g, "'");
+        }
+
+        function filterPapers() {
+          const selectedOnly = papers.classList.contains('view-selected');
+          const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+          let total = 0;
+          let visible = 0;
+          for (const { item, selected, text } of items) {
+            const inView = !selectedOnly || selected;
+            if (inView) total++;
+            item.hidden = !inView || !words.every(word => text.includes(word));
+            if (!item.hidden) visible++;
+          }
+          for (const group of groups) {
+            group.hidden = !group.querySelector('.pub-item:not([hidden])');
+          }
+          count.value = words.length ? visible + ' / ' + total : total;
+          noMatch.hidden = visible !== 0;
+        }
 
         function setView(view) {
-          const sel = view === 'selected';
-          papers.classList.toggle('view-selected', sel);
-          btnSelected.setAttribute('aria-pressed', sel);
-          btnAll.setAttribute('aria-pressed', !sel);
+          const selectedOnly = view === 'selected';
+          papers.classList.toggle('view-selected', selectedOnly);
+          btnSelected.setAttribute('aria-pressed', selectedOnly);
+          btnAll.setAttribute('aria-pressed', !selectedOnly);
+          filterPapers();
           try {
             const url = new URL(window.location);
             url.searchParams.set('view', view);
@@ -536,11 +630,11 @@
           }
         }
 
+        papers.querySelector('.search-box').hidden = false;
+        search.addEventListener('input', filterPapers);
         btnSelected.addEventListener('click', () => setView('selected'));
         btnAll.addEventListener('click', () => setView('all'));
-
-        const params = new URLSearchParams(window.location.search);
-        setView(params.get('view') === 'selected' ? 'selected' : 'all');
+        setView(new URLSearchParams(window.location.search).get('view') === 'selected' ? 'selected' : 'all');
       })();
     </script>
 </body>

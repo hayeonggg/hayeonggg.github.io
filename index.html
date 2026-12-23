@@ -41,8 +41,10 @@
             outline-offset: 2px;
         }
         ul { padding-left: 1.4em; }
+        :is(#education, #projects, #honors, #services) ul { list-style: none; padding-left: 0; }
         .row li + li { margin-top: 0.35em; }
         .meta { color: #5c6470; }
+        #education .meta { display: block; text-wrap: balance; }
         .intro { display: grid; grid-template-columns: 1fr 200px; align-items: center; gap: 20px; }
         .intro p, #news li { line-height: 1.6; }
         .intro p a, #news a { font-weight: 600; letter-spacing: -0.01em; }
@@ -59,10 +61,10 @@
         .exp-item { display: flex; align-items: center; gap: 24px; margin: 22px 0; }
         .exp-item .logo { flex: 0 0 150px; width: 150px; height: 44px; display: flex; align-items: center; justify-content: center; }
         .exp-item .logo img { max-width: 150px; max-height: 28px; object-fit: contain; }
-        .exp-item .role { font-weight: 500; }
+        .exp-item .role { font-weight: 700; }
         .exp-item .meta { font-size: 0.9em; margin-top: 2px; }
 
-        /* Preprints and publications */
+        /* Publications */
         .pub-toolbar {
             display: flex;
             align-items: center;
@@ -96,7 +98,6 @@
         }
         .note { font-size: 12px; color: #6b7280; }
         .pub-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-        .pub-list.preprint-list { gap: 12px; }
         .pub-title {
             margin: 0 0 3px;
             font-size: 14.5px;
@@ -114,8 +115,14 @@
             text-decoration: underline;
             text-underline-offset: 2px;
         }
-        .pub-venue { margin: 0; line-height: 1.7; color: #5c6470; text-wrap: pretty; }
-        .pub-venue em { font-weight: 700; }
+        .pub-venue {
+            margin: 0;
+            line-height: 1.7;
+            color: var(--blueberry);
+            font-weight: 400;
+            font-style: normal;
+            text-wrap: pretty;
+        }
         .review { font-style: italic; color: #6b7280; }
 
         /* Contact and publication links */
@@ -155,12 +162,6 @@
         .view-selected .pub-thumb { display: block; width: 100%; height: auto; max-height: 160px; object-fit: contain; }
         .view-selected .pub-title { color: #000; font-size: 14px; letter-spacing: normal; }
         .view-selected .pub-title a { color: inherit; }
-        .view-selected .pub-title, .view-selected .pub-authors, .view-selected .pub-venue {
-            line-height: 1.45;
-            margin-bottom: 0;
-        }
-        .view-selected .pub-venue { font-style: italic; }
-        .view-selected .pub-venue em { font-weight: 400; }
         @media (max-width: 760px) {
             .intro { grid-template-columns: 1fr; }
             .profile-img { grid-row: 1; width: 135px; justify-self: center; }
@@ -271,9 +272,16 @@
         <hr />
 
         <div id="papers">
-            <section id="preprints">
-                <h2>Preprints</h2>
-                <ul class="pub-list preprint-list" id="preprint-list">
+            <section id="publications">
+                <h2>International Publications</h2>
+                <div class="pub-toolbar">
+                    <div class="pub-toggle" role="group" aria-label="Filter international publications">
+                        <button id="btn-selected" type="button" aria-controls="pub-list" aria-pressed="false">Selected</button>
+                        <button id="btn-all" type="button" aria-controls="pub-list" aria-pressed="true">All</button>
+                    </div>
+                    <span class="note">* denotes equal contribution</span>
+                </div>
+                <ul class="pub-list" id="pub-list">
                     <li class="pub-item">
                         <div class="pub-body">
                             <h3 class="pub-title">Mitigating Visual Context Hallucination in LVLMs</h3>
@@ -310,27 +318,12 @@
                             <p class="pub-venue review">Under Review</p>
                         </div>
                     </li>
-                </ul>
-            </section>
-
-            <hr />
-
-            <section id="publications">
-                <h2>International Publications</h2>
-                <div class="pub-toolbar">
-                    <div class="pub-toggle" role="group" aria-label="Filter preprints and international publications">
-                        <button id="btn-selected" type="button" aria-controls="preprint-list pub-list" aria-pressed="false">Selected</button>
-                        <button id="btn-all" type="button" aria-controls="preprint-list pub-list" aria-pressed="true">All</button>
-                    </div>
-                    <span class="note">* denotes equal contribution</span>
-                </div>
-                <ul class="pub-list" id="pub-list">
                     <li class="pub-item selected">
                         <img class="pub-thumb" src="assets/img/pubs/apakd.png?v=2" alt="ApaKD uses teacher and student responses to choose acquisition, preservation, or abstention." width="1200" height="560" loading="lazy">
                         <div class="pub-body">
                             <h3 class="pub-title"><a href="https://arxiv.org/pdf/2612.00676" target="_blank" rel="noopener noreferrer">Acquire, Preserve, or Abstain: Student-Aware Factual Knowledge Distillation</a></h3>
                             <p class="pub-authors"><strong>Hayeong Ryu</strong>, Sunhee Jo, YoungBin Kim</p>
-                            <p class="pub-venue"><em>EACL</em> 2027 Findings</p>
+                            <p class="pub-venue">EACL 2027 Findings</p>
                             <div class="pub-links">
                                 <a href="https://arxiv.org/pdf/2612.00676" target="_blank" rel="noopener noreferrer">
                                     <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
@@ -340,11 +333,11 @@
                     </li>
                     <li class="pub-item">
                         <div class="pub-body">
-                            <h3 class="pub-title"><a href="https://arxiv.org/abs/2609.15517" target="_blank" rel="noopener noreferrer">Beyond Safe Answers: Segment-Aware Listwise Alignment for Reasoning Safety in Large Reasoning Models</a></h3>
+                            <h3 class="pub-title"><a href="https://aclanthology.org/2026.emnlp-main.419/" target="_blank" rel="noopener noreferrer">Beyond Safe Answers: Segment-Aware Listwise Alignment for Reasoning Safety in Large Reasoning Models</a></h3>
                             <p class="pub-authors">JungMin Yun, Junehyoung Kwon, <strong>Hayeong Ryu</strong>, Byeonggeuk Lim, Hoejoon Kwon, YoungBin Kim</p>
-                            <p class="pub-venue"><em>EMNLP</em> 2026</p>
+                            <p class="pub-venue">EMNLP 2026</p>
                             <div class="pub-links">
-                                <a href="https://arxiv.org/abs/2609.15517" target="_blank" rel="noopener noreferrer">
+                                <a href="https://aclanthology.org/2026.emnlp-main.419/" target="_blank" rel="noopener noreferrer">
                                     <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
                                 </a>
                             </div>
@@ -355,7 +348,7 @@
                         <div class="pub-body">
                             <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.311/" target="_blank" rel="noopener noreferrer">Don&rsquo;t Count the Edits, Judge by the Outcome Alone: Reward-Based Evaluation for Grammatical Error Correction</a></h3>
                             <p class="pub-authors"><strong>Hayeong Ryu</strong>, Sunhee Jo, Seunguk Yu, YoungBin Kim</p>
-                            <p class="pub-venue"><em>EMNLP</em> 2026 Findings</p>
+                            <p class="pub-venue">EMNLP 2026 Findings</p>
                             <div class="pub-links">
                                 <a href="https://aclanthology.org/2026.findings-emnlp.311/" target="_blank" rel="noopener noreferrer">
                                     <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
@@ -371,7 +364,7 @@
                         <div class="pub-body">
                             <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.323/" target="_blank" rel="noopener noreferrer">Look Before You Leap: Factual Decoding with Internal Attribution Signals</a></h3>
                             <p class="pub-authors"><strong>Hayeong Ryu</strong>, JungMin Yun, Byeonggeuk Lim, Sunhee Jo, YoungBin Kim</p>
-                            <p class="pub-venue"><em>EMNLP</em> 2026 Findings</p>
+                            <p class="pub-venue">EMNLP 2026 Findings</p>
                             <div class="pub-links">
                                 <a href="https://aclanthology.org/2026.findings-emnlp.323/" target="_blank" rel="noopener noreferrer">
                                     <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
@@ -384,16 +377,21 @@
                     </li>
                     <li class="pub-item">
                         <div class="pub-body">
-                            <h3 class="pub-title">NegSep: Analyzing and Mitigating Background Shortcuts in Negative-Label Zero-Shot OOD Detection</h3>
+                            <h3 class="pub-title"><a href="https://openreview.net/pdf?id=6UnVrW6fYq" target="_blank" rel="noopener noreferrer">NegSep: Analyzing and Mitigating Background Shortcuts in Negative-Label Zero-Shot OOD Detection</a></h3>
                             <p class="pub-authors">Kahyeon Kim, Eunju Lee, Keunhyeung Park, Junehyoung Kwon, Yoonji Lee, <strong>Hayeong Ryu</strong>, YoungBin Kim</p>
-                            <p class="pub-venue"><em>NeurIPS</em> 2026 Grounded and Faithful Vision-Language Models for Real-World Deployment Workshop</p>
+                            <p class="pub-venue">NeurIPS 2026 Grounded and Faithful Vision-Language Models for Real-World Deployment Workshop</p>
+                            <div class="pub-links">
+                                <a href="https://openreview.net/pdf?id=6UnVrW6fYq" target="_blank" rel="noopener noreferrer">
+                                    <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
+                                </a>
+                            </div>
                         </div>
                     </li>
                     <li class="pub-item">
                         <div class="pub-body">
                             <h3 class="pub-title"><a href="https://link.springer.com/book/10.1007/978-981-92-2014-4" target="_blank" rel="noopener noreferrer">Fidelity Assessment of Large Language Models across Cross-domain Benchmarks</a></h3>
                             <p class="pub-authors">Seunguk Yu, <strong>Hayeong Ryu</strong>, SeungHoo Lee, YoungBin Kim</p>
-                            <p class="pub-venue"><em>PAKDD</em> 2026 Research and Applications of Foundation Models for Data Mining and Affective Computing Workshop</p>
+                            <p class="pub-venue">PAKDD 2026 Research and Applications of Foundation Models for Data Mining and Affective Computing Workshop</p>
                             <div class="pub-links">
                                 <a href="https://link.springer.com/book/10.1007/978-981-92-2014-4" target="_blank" rel="noopener noreferrer">
                                     <svg aria-hidden="true"><use href="#icon-paper"></use></svg>Paper
@@ -443,7 +441,7 @@
                 <div class="exp-item">
                     <div class="logo"><img src="assets/img/lg_ai_research.png" alt="LG AI Research"></div>
                     <div>
-                        <div class="role">Research Intern @ EXAONE Lab, LG AI Research</div>
+                        <div class="role">Research Scientist Intern</div>
                         <div class="meta">Nov. 2026 &ndash; Present &nbsp;&middot;&nbsp; Seoul, Korea</div>
                     </div>
                 </div>
@@ -538,16 +536,8 @@
           }
         }
 
-        function switchView(event) {
-          // Keep the clicked button in place as the preprints above it change height.
-          const button = event.currentTarget;
-          const top = button.getBoundingClientRect().top;
-          setView(button === btnSelected ? 'selected' : 'all');
-          window.scrollBy(0, button.getBoundingClientRect().top - top);
-        }
-
-        btnSelected.addEventListener('click', switchView);
-        btnAll.addEventListener('click', switchView);
+        btnSelected.addEventListener('click', () => setView('selected'));
+        btnAll.addEventListener('click', () => setView('all'));
 
         const params = new URLSearchParams(window.location.search);
         setView(params.get('view') === 'selected' ? 'selected' : 'all');
